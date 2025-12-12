@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Godwin — Portfolio</title>
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+
+    /* --- GLOBAL --- */
+    body {
+        margin: 0;
+        font-family: 'Inter', sans-serif;
+        background: #0a0a0a;
+        color: #eaeaea;
+        overflow-x: hidden;
+        animation: bgPulse 10s infinite alternate;
+    }
+
+    h1, h2, h3 {
+        letter-spacing: 1px;
+    }
+
+    /* --- HERO --- */
+    .hero {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        background: radial-gradient(circle at center, #2b0057, #000);
+        animation: heroPulse 8s infinite alternate;
+    }
+
+    .hero h1 {
+        font-size: 4rem;
+        font-weight: 800;
+        background: linear-gradient(90deg, #d37cff, #5f1bff, #ff00ff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: textGlow 2s infinite alternate;
+    }
+
+    .hero p {
+        margin-top: 10px;
+        font-size: 1.3rem;
+        opacity: 0.85;
+        animation: fadeIn 3s ease-in-out infinite alternate;
+    }
+
+    /* --- SECTIONS --- */
+    .section {
+        padding: 90px 20px;
+        max-width: 1100px;
+        margin: auto;
+        animation: floatIn 2s ease forwards;
+    }
+
+    .section h2 {
+        text-align: center;
+        font-size: 2.8rem;
+        margin-bottom: 40px;
+        background: linear-gradient(90deg, #7d3cff, #c47bff, #ff3fff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: textBounce 3s infinite alternate;
+    }
+
+    .floating-card {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 30px;
+        border-radius: 20px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 0 50px rgba(140, 60, 255, 0.5);
+        transition: transform 0.4s ease;
+        animation: cardFloat 5s infinite alternate;
+    }
+    .floating-card:hover {
+        transform: translateY(-12px) scale(1.05) rotate(-2deg);
+    }
+
+    .cert-list li {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        padding: 15px;
+        margin: 12px 0;
+        border-radius: 12px;
+        backdrop-filter: blur(6px);
+        transition: 0.4s;
+        transform-origin: center;
+        animation: listPulse 3s infinite alternate;
+    }
+    .cert-list li:hover {
+        transform: scale(1.07) rotate(-1deg);
+        background: rgba(180, 80, 255, 0.25);
+    }
+
+    /* --- REVIEWS --- */
+    .reviews-wrapper {
+        width: 100%;
+        overflow: hidden;
+        position: relative;
+        animation: wrapperPulse 5s infinite alternate;
+    }
+
+    .reviews-track {
+        display: flex;
+        gap: 25px;
+        width: max-content;
+        animation: slideLoop 25s linear infinite alternate;
+    }
+
+    .review-box {
+        background: rgba(255,255,255,0.09);
+        padding: 25px;
+        border-radius: 18px;
+        min-width: 320px;
+        font-size: 1.1rem;
+        color: #fff;
+        border: 1px solid rgba(255,255,255,0.18);
+        backdrop-filter: blur(12px);
+        box-shadow: 0 0 35px rgba(140, 60, 255, 0.6);
+        transition: transform 0.4s ease, box-shadow 0.4s ease;
+        animation: reviewPulse 4s infinite alternate;
+        white-space: normal;
+    }
+    .review-box:hover {
+        transform: scale(1.08) rotate(-1deg);
+        box-shadow: 0 0 50px rgba(200, 80, 255, 0.9);
+    }
+
+    footer {
+        text-align: center;
+        padding: 30px;
+        background: #050505;
+        margin-top: 40px;
+        color: #bbb;
+        animation: footerGlow 6s infinite alternate;
+    }
+
+    /* --- ANIMATIONS --- */
+    @keyframes bgPulse { 0% { background: #0a0a0a; } 100% { background: #1a0030; } }
+    @keyframes heroPulse { 0% { transform: scale(1); } 100% { transform: scale(1.03) rotate(1deg); } }
+    @keyframes textGlow { 0% { text-shadow: 0 0 10px #c47bff; } 100% { text-shadow: 0 0 25px #ff3fff; } }
+    @keyframes fadeIn { 0% { opacity: 0.6; } 100% { opacity: 1; } }
+    @keyframes floatIn { 0% { transform: translateY(50px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
+    @keyframes cardFloat { 0% { transform: translateY(0); } 100% { transform: translateY(-15px); } }
+    @keyframes listPulse { 0% { transform: scale(1); } 100% { transform: scale(1.05) rotate(1deg); } }
+    @keyframes wrapperPulse { 0% { transform: scale(1); } 100% { transform: scale(1.02); } }
+    @keyframes slideLoop { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    @keyframes reviewPulse { 0% { transform: scale(1); } 100% { transform: scale(1.05) rotate(2deg); } }
+    @keyframes textBounce { 0% { transform: translateY(0); } 100% { transform: translateY(-10px); } }
+    @keyframes footerGlow { 0% { text-shadow: 0 0 5px #7d3cff; } 100% { text-shadow: 0 0 25px #ff3fff; } }
+</style>
+
+    <style>
+        /* --- NEW MODERN CLEAN NEON STYLE --- */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: #0a0a0a;
+            color: #eaeaea;
+            overflow-x: hidden;
+        }
+
+        /* Smooth fade-in */
+        * {
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        h1, h2, h3 {
+            letter-spacing: 1px;
+        }
+
+        /* HERO */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle at top, #2b0057, #000);
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #d37cff, #5f1bff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            margin-top: 10px;
+            font-size: 1.3rem;
+            opacity: 0.85;
+        }
+
+        /* SECTION */
+        .section {
+            padding: 90px 20px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .section h2 {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 40px;
+            background: linear-gradient(90deg, #7d3cff, #c47bff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* GLASS CARD */
+        .floating-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 25px rgba(100, 0, 255, 0.3);
+            transition: transform 0.4s ease;
+        }
+        .floating-card:hover {
+            transform: translateY(-8px);
+        }
+
+        /* LIST */
+        .cert-list li {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            margin: 12px 0;
+            border-radius: 12px;
+            backdrop-filter: blur(6px);
+            transition: 0.3s;
+        }
+        .cert-list li:hover {
+            background: rgba(120, 50, 255, 0.2);
+            transform: scale(1.03);
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: #050505;
+            margin-top: 40px;
+            color: #bbb;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO SECTION -->
+    <div class="hero">
+        <h1>Godwin</h1>
+        <p>Founder & Lead Developer of Vudu Freelancing Agency</p>
+    </div>
+
+    <!-- ABOUT ME SECTION -->
+    <div class="section" id="about-me">
+        <h2>About Me</h2>
+        <div class="floating-card">
+            <p>
+                I am Godwin, a dedicated student of <strong>Ghana Communication Technology University (GCTU)</strong>.
+                Before that, I attended the prestigious <strong>Pope John Senior High School</strong>, where my passion
+                for technology, creativity, and innovation began to grow.
+                <br><br>
+                Today, I’m a freelancer and the founder of <strong>Vudu Freelancing Agency</strong>, providing digital
+                solutions, cybersecurity consulting, animation, and system design. I am also the creator of the
+                innovative <strong>Connect App</strong> and have completed <strong>200+ working cybersecurity and
+                computer-related projects</strong>.
+            </p>
+        </div>
+    </div>
+
+    <!-- ABOUT / COMPANY SECTION -->
+    <div class="section">
+        <h2>About My Freelancing Company</h2>
+        <div class="floating-card">
+            <p>
+                Welcome to my official portfolio page! I am the creator and owner of
+                <strong>Vudu Freelancing Agency</strong> — a modern, efficient, and client‑focused tech service company.
+                We specialize in web development, UI/UX, system design, and digital solutions that exceed industry standards.
+            </p>
+        </div>
+    </div>
+
+    <!-- CERTIFICATIONS SECTION -->
+    <div class="section">
+        <h2>My Certifications</h2>
+        <ul class="cert-list">
+            <li>✔ Web Development & UI/UX</li>
+            <li>✔ Cybersecurity Fundamentals</li>
+            <li>✔ Cloud Security</li>
+            <li>✔ System Design & Architecture</li>
+            <li>✔ Software Engineering Basics</li>
+            <li>✔ Database Management</li>
+            <li>✔ Video Editing & Motion Graphics</li>
+            <li>✔ Animation & VFX Basics</li>
+        </ul>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2025 Godwin — Vudu Freelancing Agency</p>
+    </footer>
+
+<!-- REVIEWS SECTION -->
+<div class="section" id="reviews">
+    <h2>Client Reviews</h2>
+
+    <style>
+        /* FIXED SMOOTH SLIDER */
+        .reviews-wrapper {
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .reviews-track {
+            display: flex;
+            gap: 25px;
+            width: max-content;
+            animation: slideLoop 30s linear infinite;
+        }
+
+        .review-box {
+            background: rgba(255,255,255,0.09);
+            padding: 25px;
+            border-radius: 18px;
+            min-width: 320px;
+            font-size: 1.1rem;
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.18);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 0 20px rgba(140, 60, 255, 0.25);
+        }
+
+        @keyframes slideLoop {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+    </style>
+
+    <div class="reviews-wrapper">
+        <div class="reviews-track">
+            <div class="review-box">⭐⭐⭐⭐⭐ "Best freelancer I’ve worked with—clean work, fast delivery."</div>
+            <div class="review-box">⭐⭐⭐⭐⭐ "Godwin understands UI/UX better than many senior professionals!"</div>
+            <div class="review-box">⭐⭐⭐⭐⭐ "His Connect App proves his innovation and technical skill."</div>
+            <div class="review-box">⭐⭐⭐⭐⭐ "Completed 200+ cybersecurity projects—truly impressive!"</div>
+            <div class="review-box">⭐⭐⭐⭐ "Explained complex cybersecurity concepts simply and clearly."</div>
+            <div class="review-box">⭐⭐⭐⭐⭐ "Animation & editing work was premium quality. Highly recommend!"</div>
+
+            <!-- DUPLICATE FOR INFINITE LOOP -->
+            <div class="review-box">⭐⭐⭐⭐⭐ "Best freelancer I’ve worked with—clean work, fast delivery."</div>
+            <div class="review-box">⭐⭐⭐⭐⭐ "Godwin understands UI/UX better than many senior professionals!"</div>
+            <div class="review-box">⭐⭐⭐⭐⭐ "His Connect App proves his innovation and technical skill."</div>
+            <div class="review-box">⭐⭐⭐⭐⭐ "Completed 200+ cybersecurity projects—truly impressive!"</div>
+            <div class="review-box">⭐⭐⭐⭐ "Explained complex cybersecurity concepts simply and clearly."</div>
+            <div class="review-box">⭐⭐⭐⭐⭐ "Animation & editing work was premium quality. Highly recommend!"</div>
+        </div>
+    </div>
+</div>
+            <div class="review-box">⭐⭐⭐⭐⭐ "Godwin understands UI/UX better than many senior professionals!"</div>
+            <div class="review-box">⭐⭐⭐⭐⭐ "His Connect App proves his innovation and technical skill."</div>
+            <div class="review-box">⭐⭐⭐⭐⭐ "Completed 200+ cybersecurity projects—truly impressive!"</div>
+            <div class="review-box">⭐⭐⭐⭐ "Explained complex cybersecurity concepts simply and clearly."</div>
+            <div class="review-box">⭐⭐⭐⭐⭐ "Animation & editing work was premium quality. Highly recommend!"</div>
+
+            <!-- Duplicate for infinite loop -->
+            <div class="review-box">⭐⭐⭐⭐⭐ "Best freelancer I’ve worked with—clean work, fast delivery."</div>
+            <div class="review-box">⭐⭐⭐⭐⭐ "Godwin understands UI/UX better than many senior professionals!"</div>
+            <div class="review-box">⭐⭐⭐⭐⭐ "His Connect App proves his innovation and technical skill."</div>
+            <div class="review-box">⭐⭐⭐⭐⭐ "Completed 200+ cybersecurity projects—truly impressive!"</div>
+            <div class="review-box">⭐⭐⭐⭐ "Explained complex cybersecurity concepts simply and clearly."</div>
+            <div class="review-box">⭐⭐⭐⭐⭐ "Animation & editing work was premium quality. Highly recommend!"</div>
+        </div>
+    </div>
+        <div class="review-box">⭐⭐⭐⭐⭐ "Godwin understands UI/UX better than most professionals!"</div>
+        <div class="review-box">⭐⭐⭐⭐ "Cybersecurity consultation was on point and detailed."</div>
+        <div class="review-box">⭐⭐⭐⭐⭐ "Animation and video edits were top tier. Highly recommended!"</div>
+        <div class="review-box">⭐⭐⭐⭐⭐ "Professional, creative and dedicated to excellence."</div>
+    </div>
+</div>
+
+<!-- CONTACT SECTION -->
+<div class="section" id="contact">
+    <h2>Contact Me</h2>
+    <div class="floating-card">
+        <p>If you'd like to work with me or request a project, feel free to reach out!</p>
+        <p>Email: <strong>vuduagency@gmail.com</strong></p>
+        <p>Phone: <strong>+233 XX XXX XXXX</strong></p>
+    </div>
+</div>
+
+<!-- SERVICES SECTION -->
+<div class="section" id="services">
+    <h2>Services Offered</h2>
+    <ul class="cert-list">
+        <li>⚡ Custom Website Development</li>
+        <li>⚡ UI/UX Design & Prototyping</li>
+        <li>⚡ Cybersecurity & Cloud Security Consulting</li>
+        <li>⚡ Full System Architecture Design</li>
+        <li>⚡ Database Setup & Optimization</li>
+        <li>⚡ Professional Video Editing</li>
+        <li>⚡ Animation & Motion Graphics</li>
+    </ul>
+</div>
+
+</body>
+</html>
